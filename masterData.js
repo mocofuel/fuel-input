@@ -1,0 +1,118 @@
+// MASTER DATA FUEL APPLICATION
+const MASTER_DATA = {
+    // Data Fuel Storage Per Site
+    storagePerSite: {
+        "SSB": ["FS-KIDECO", "FT-012", "FT-010", "FT-005", "TANK-002"],
+        "KBB": ["FT-006", "TANK-01", "OWNER"],
+        "KDC": ["FT-008", "FT-011"],
+        "IWACO": ["FT-04", "V254_Sims Jaya Kaltim, PT"]
+    },
+
+    // Data Pelaksana (PIC) Per Site (Updated)
+    picPerSite: {
+        "SSB": [
+            "JUMAIRI", "MARSI FADILLAH", "HENGKI GROW", "HERMAN SUNJAYA", 
+            "DIDI GUNAWAN", "M. HAMDANI", "JANI", "GUSTI ABNA Y, S", 
+            "M. YUSUF", "CRISTYANSEN TANI P", "M. FAISAL"
+        ],
+        "KBB": [
+            "Rahul Aizal", "Ahmad Dani", "Muh Maulana Anshori", "Goklas Simatupang", 
+            "Rifki Maulana", "Suryani", "Muhammad Hamdan"
+        ],
+        "KDC": [
+            "Septian Kurnia Putra", "Chandra Pasi Putra", "Sharif Pua Nabu", 
+            "Ferry Aldi Maladewa", "Irwan", "Syaipullah", "Muhammad Rayhan"
+        ],
+        "IWACO": [
+            "Ardani", "Firmansyah", "Nasikin", "Sabdi Ginanjar", "Purnawan"
+        ]
+    },
+
+    // Master No Unit Global (525 Unit)
+    masterUnitGlobal: [
+        "AC-002", "AC-003", "AC-004", "BD-01", "BD-07", "BD-28", "BD-29", "BD-30", "BD-31", "BD-32",
+        "BD-33", "BD-34", "BD-35", "BD-36", "BD-37", "BD-38", "BD-39", "BD-40", "BD-41", "BD-42",
+        "BD-43", "BM-001", "BM-002", "BN-001", "BN-002", "BN-003", "BN-004", "BN-005", "BN-006", "BN-008",
+        "BN10", "BN11", "BN12", "BN13", "BS-01", "BS-01 ", "BS-10", "BS-11", "BS-12", "BS-13",
+        "BS-14", "BS-15", "BS-16", "BS-17", "BS-18", "BS-19", "BS-20", "BS-21", "BS-22", "BS-23",
+        "BS-24", "BS-25", "BS-26", "BS-27", "BS-28R", "BS-29R", "BS01", "CA-001", "CA-002", "CA-003",
+        "CA-004", "CA-005", "CA-006", "CA-007", "CA-008", "CA-009", "CA-010", "CA-011", "CA-012", "CA-013",
+        "CA-014", "CA-015", "CT-001", "CT-002", "DH-517", "DH-519", "DH-520", "DM-01", "DM-02", "DM-03",
+        "DMR 014_HMSI", "DT-004", "DT-03", "DT-033", "DT-034", "DT-035", "DT-04", "DT-046", "DT-05", "DT-06",
+        "DT-093", "DT-094", "DT-096", "DT-10", "DT-102", "DT-103", "DT-104", "DT-105", "DT-106", "DT-107",
+        "DT-115_MBI", "DT-117", "DT-118", "DT-119", "DT-12", "DT-120", "DT-121", "DT-122", "DT-123", "DT-124",
+        "DT-125", "DT-126", "DT-127", "DT-128", "DT-129", "DT-130", "DT-131", "DT-132", "DT-133", "DT-134",
+        "DT-135", "DT-136", "DT-137", "DT-138", "DT-139", "DT-140", "DT-141", "DT-142", "DT-143", "DT-144",
+        "DT-145", "DT-146", "DT-147", "DT-148", "DT-149", "DT-150", "DT-151", "DT-152", "DT-153", "DT-157",
+        "DT-158", "DT-159", "DT-160", "DT-161", "DT-162", "DT-163", "DT-164", "DT-165", "DT-166", "DT-167",
+        "DT-168", "DT-169", "DT-170", "DT-171", "DT-172", "DT-173", "DT-174", "DT-175", "DT-176", "DT-177",
+        "DT-178", "DT-179", "DT-180", "DT-181", "DT-182", "DT-183", "DT-184", "DT-185", "DT-186", "DT-187",
+        "DT-188", "DT-189", "DT-190", "DT-191", "DT-192", "DT-193", "DT-194", "DT-195", "DT-196", "DT-197",
+        "DT-198", "DT-199", "DT-200", "DT-201", "DT-202", "DT-203", "DT-204", "DT-205", "DT-206", "DT-207",
+        "DT-208", "DT-209", "DT-210", "DT-211", "DT-212", "DT-213", "DT-214", "DT-215", "DT-216", "DT-217",
+        "DT-218", "DT-219", "DT-220", "DT-221", "DT-222", "DT-223", "DT-224", "DT-225", "DT-226", "DT-227",
+        "DT-228", "DT-229", "DT-230", "DT-231", "DT-232", "DT-233", "DT-234", "DT-235", "DT-236", "DT-237",
+        "DT-238", "DT-239", "DT-240", "DT-241", "DT-242", "DT-243", "DT-244", "DT-245", "DT-246", "DT-247",
+        "DT-248", "DT-249", "DT-25", "DT-250", "DT-251", "DT-252", "DT-253", "DT-254", "DT-255", "DT-256",
+        "DT-257", "DT-258", "DT-259", "DT-26", "DT-260", "DT-261", "DT-262", "DT-27", "DT-29", "DT-30",
+        "DT-3030-CPS", "DT-3031-CPS", "DT-3032-CPS", "DT-3033-CPS", "DT-3034-CPS", "DT-3035-CPS", "DT-3036-CPS", "DT-3037-CPS", "DT-3050-CPS", "DT-3051-CPS",
+        "DT-3052-CPS", "DT-3053-CPS", "DT-3054-CPS", "DT-3055-CPS", "DT-3056-CPS", "DT-3057-CPS", "DT-3058-CPS", "DT-31", "DT-32", "DT-33",
+        "DT-34", "DT-35", "DT-4011-CPS", "DT-4014-CPS", "DT-4017-CPS", "DT-4019-CPS", "DT-4020-CPS", "DT-4021-CPS", "DT-4022-CPS", "DT-4023-CPS",
+        "DT-4024-CPS", "DT-4025-CPS", "DT-4026-CPS", "DT-4027-CPS", "DT-4028-CPS", "DT-4029-CPS", "DT-4030-CPS", "DT-4032-CPS", "DT-4033-CPS", "DT-4034-CPS",
+        "DT-4035-CPS", "DT-4036-CPS", "DT-4037-CPS", "DT-4151", "DT-4152", "DT-4153", "DT-4154", "DT-4155", "DT-4167", "DT-4168",
+        "DT-4169", "DT-4170", "DT-4171", "DT-51_MBI", "DT-56_MBI", "DT-58_MBI", "DT-75_MBI", "DT-808", "DT-823", "DT-824",
+        "DT-825", "DT-826", "DT-827", "DT-828", "DT-829", "DT-830", "DT-831", "DT-832", "DT-833", "DT-834",
+        "DT-835", "DT-836", "DT-837", "DT-838", "DT-839", "DT-840", "DT-841", "DT-842", "DT-843", "DT-844",
+        "DT-845", "DT-846", "DT-847", "DT-848", "DT-849", "DT-850", "DT-851", "DT-852", "DT-853", "DT-854",
+        "DT-855", "DT-856", "DT-857", "DT-858", "DT-859", "DT-860_AKM", "DT-861_AKM", "DT-862_AKM", "DT-863_AKM", "DT-864_AKM",
+        "DT-865", "DT-866", "DT-867", "DT-868", "DT-869", "DT-870", "DT-871", "DT-872", "DT-873", "DT-874",
+        "DT-875", "DT-876", "DT-877", "DT-878", "DT-879", "DT-880", "DT-881", "DT-882", "DT-883", "DT-884",
+        "DT-885", "DT-886", "DT-887", "DT-888", "DT-889", "DT-890", "DT-891", "DT-892", "DT-893", "DT-894",
+        "DT-895", "DT-896", "DT-897", "DT-898", "DT-899", "DT-9013-HWA", "DT-9050-HWA", "DT-9059-HWA", "DT-9066-HWA", "DT-9069-HWA",
+        "DT-97_MBI", "DT01", "DT02", "DT03", "DT04", "DT05", "DT06", "DT07", "DT08", "DT09",
+        "DT10", "DT11", "DT12", "DZ-002", "DZ-01_SJ", "DZ-02_SJ", "DZ-029", "DZ-030", "DZ-031", "DZ-032",
+        "DZ-034", "DZ-035", "DZ-037", "DZ-039", "DZ-040", "DZ-041", "DZ-042", "DZ-043", "DZ-044", "DZ-045",
+        "DZ-046", "DZ-047", "DZ-048", "DZ-049", "DZ-050", "DZ-051", "DZ-052", "DZ-053", "DZ-054", "DZ-07",
+        "DZ-08", "DZ-26", "DZ-33", "DZ-38", "DZ01", "E-4005", "E01", "E02", "E03", "E04",
+        "EV-001", "EV-002", "EV-003", "EV-004", "EV-005", "EV-006", "EV-007", "EV-008", "EV-009", "EV-010",
+        "EV-011", "EV-012", "EV-013", "EV-014", "EV-015", "EV-016", "EV-017", "EV-018", "EX-013", "EX-01_MBS",
+        "EX-02_MBS", "EX-03_MBS", "EX-04_MBS", "EX-029", "EX-030", "EX-031", "EX-035", "EX-036", "EX-037", "EX-039",
+        "EX-040", "EX-042", "EX-043", "EX-044", "EX-045", "EX-046", "EX-047", "EX-048", "EX-049", "EX-050",
+        "EX-051", "EX-052", "EX-053", "EX-054", "EX-055", "EX-056", "EX-057", "EX-058", "EX-059", "EX-059R",
+        "EX-060", "EX-061", "EX-062", "EX-063", "EX-064", "EX-065", "EX-066", "EX-067", "EX-068", "EX-069",
+        "EX-070", "EX-071", "EX-072", "EX-073", "EX-074", "EX-075", "EX-076", "EX-077", "EX-078_AKM", "EX-079_AKM",
+        "EX-080_AKM", "EX-081", "EX-082", "EX-0495_PTP", "EX-0510_PTP", "EX-0511_PTP", "EX-0589_PTP", "EX-0591_PTP", "EX-0592_PTP", "EX-0633_PTP",
+        "EX-0634_PTP", "EX-0635_PTP", "EX-0636_PTP", "EX-12", "EX-13", "EX-19", "EX-2305_KJA", "EX-2306_KJA", "EX-25", "EX-291_KJA",
+        "EX-29", "EX-38", "EX-401_TMMS", "EX-41", "EX-801", "EX-802", "EX-9157_PTP", "EX-9159_PTP", "EX-9165 - KBL - R", "EX-9188 - KBL - R",
+        "EX-9208_PTP", "EX-9217_PTP", "EX-9218_PTP", "EX-9261_PTP", "EX-9263_PTP", "EX-9273_PTP", "EX-9274_PTP", "EX-9285", "EX-9312_PTP", "EX-9313_PTP",
+        "EX-9314_PTP", "EX-9315_PTP", "EX-9336", "EXD350-01", "FL-01", "FL-02", "FT-001", "FT-002", "FT-003", "FT-005",
+        "FT-006", "FT-008", "FT-009", "FT-010", "FT-011", "FT-012", "FT-013", "FT-487", "FT04", "GD-003",
+        "GD-007", "GD-008", "GD-009", "GD-010", "GD-012", "GD-013", "GD-014", "GD-015_AKM", "GD-016", "GD011",
+        "GS-001", "GS-001_AKM", "GS-002", "GS-003", "GS-004", "GS-006", "GS-007", "GS-008", "GS-009", "GS-010",
+        "GS-011", "GS-012", "GS-013", "GS-014", "GS-015", "GS-016", "GS-017", "HO-01", "HO-02", "HO-03",
+        "HO-04", "HO-05", "HO-06", "HO-07", "HO-08", "HO-09", "HO-10", "HO-11", "HO-12", "HO-13",
+        "HO-14", "HWA-9046-R", "HWA-9047-R", "HWA-9048-R", "HWA-9050-R", "HWA-9051-R", "HWA-9052-R", "HWA-9053-R", "KBL 9011 - R", "KBL 9012 - R",
+        "KBL 9015 - R", "KBL 9016 - R", "KBL 9017 - R", "KBL 9018 - R", "KBL 9046 - R", "KBL 9047 - R", "LB-01", "LV-01", "LV-02", "LV-037R",
+        "LV-100", "LV-101", "LV-102", "LV-103", "LV-104", "LV-105", "LV-106", "LV-107", "LV-21", "LV-22",
+        "LV-25R", "LV-26R", "LV-32", "LV-34", "LV-36", "LV-37R", "LV-38", "LV-39", "LV-40", "LV-41",
+        "LV-42", "LV-43", "LV-44", "LV-45", "LV-46", "LV-47", "LV-48", "LV-49", "LV-50", "LV-5023",
+        "LV-51", "LV-52", "LV-53R", "LV-54R", "LV-55R", "LV-56R", "LV-58", "LV-59", "LV-60", "LV-61",
+        "LV-62", "LV-63R", "LV-64", "LV-65", "LV-66", "LV-67", "LV-68", "LV-69", "LV-70", "LV-71",
+        "LV-73", "LV-74", "LV-75", "LV-76", "LV-77", "LV-78", "LV-79", "LV-80", "LV-82", "LV-83",
+        "LV-84", "LV-85", "LV-86", "LV-87", "LV-88", "LV-89", "LV-90", "LV-91", "LV-92", "LV-93",
+        "LV-94", "LV-95", "LV-96", "LV-97", "LV-98", "LV-99", "MC-001", "MC-003", "MT-001", "MT-002",
+        "MT-003", "PTP-MT-0781", "PTP-MT-0783", "PTP-MT-0784", "PTP-MT-0785", "PTP-MT-0788", "PTP-MT-0789", "PTP-MT-0790", "PTP-MT-0792", "PTP-MT-0795",
+        "PTP-MT-0796", "PTP-MT-0799", "PTP-MT-0803", "PTP-MT-0806", "PTP-MT-0807", "PTP-MT-0809", "PTP-MT-0812", "PTP-MT-0813", "PTP-MT-0814", "PTP-MT-0815",
+        "PTP-MT-0816", "PTP-MT-469", "PU-2352R", "ST-001", "ST-002", "SUMP-001", "SUMP-002", "SUMP-003R", "SUMP-004R", "SUMP-005",
+        "SUMP-006", "SUMP-007", "TANK-001", "TANK-002", "TL-001", "TL-002", "TL-003", "TL-004", "TL-005", "TL-007",
+        "TL-010", "TL-011", "TL-013", "TL-015", "TL-016", "TL-017", "TL-018", "TL-019", "TL-020", "TL-022",
+        "TL-023", "TL-024", "TL-025", "TL-026", "TL-027", "TL-028", "TL-029", "TL-030", "TL-031", "TL-032",
+        "TL-033", "TL-034", "TL-035", "TL-036", "TL-037", "TL-038", "TL-039", "TL-040", "TL-041", "TL-042",
+        "TL-043", "TL-044", "TL-045", "TL-046", "TL-047", "TL-048", "TL-049", "TL01", "TL02", "TL03",
+        "TL04", "WB-001", "WB-002", "WB-003", "WB-004", "WB-005", "WB-006", "WB-007", "WB-008", "WB-009",
+        "WB-010", "WF-001", "WF-002", "WF-003", "WF-004", "WF-005", "WF-006", "WL-001", "WM-001", "WM-004",
+        "WM-005", "WM-006", "WM-007", "WM-008", "WM-01", "Washing By", "Washing By 02", "Washing By 03", "WT-005", "WT-006",
+        "WT-007", "WT-008", "WT-009", "WT-010", "WT-11", "WT-12", "WT-13", "WT-14", "WT-15", "WT-16",
+        "WT-17", "WT01", "YPM-03-R", "YPM-04-R", "YPM-05-R", "YPM-06-R", "YPM-07-R",
+    ]
+};
