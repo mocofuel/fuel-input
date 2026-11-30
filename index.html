@@ -1,1 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Logging System - PT Bima Nusa Internasional</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Browser Image Compression -->
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.min.js"></script>
+    <style>
+        body { background-color: #F1F5F9; font-family: sans-serif; }
+        .toast-show { transform: translateY(0); opacity: 1; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
 
+    <!-- Toast Notification (Popup Interaktif Modern) -->
+    <div id="toast" class="fixed top-5 right-5 transform -translate-y-10 opacity-0 transition-all duration-300 z-50 max-w-sm w-full bg-slate-900 text-white p-4 rounded-lg shadow-xl border-l-4 border-emerald-500 hidden">
+        <div class="flex items-center justify-between">
+            <span id="toastMsg" class="text-xs font-semibold"></span>
+            <button onclick="hideToast()" class="text-slate-400 hover:text-white font-bold ml-2">×</button>
+        </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md overflow-hidden border border-slate-200">
+
+        <!-- Header Interaktif dengan Logo & Jam Real-time -->
+        <div class="bg-slate-900 text-white p-6 border-b-4 border-red-600">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <!-- Logo Perusahaan -->
+                    <img src="logo.png" alt="Logo BNI" class="h-10 w-auto object-contain bg-white/10 p-1 rounded" onerror="this.style.display='none'">
+                    <div>
+                        <h1 class="text-xl font-bold tracking-wide">ENTERPRISE FUEL TRACKER</h1>
+                        <p class="text-xs text-slate-400">PT. Bima Nusa Internasional</p>
+                    </div>
+                </div>
+                <!-- Live Clock Interaktif -->
+                <div class="text-right">
+                    <div id="liveClock" class="text-xs font-mono bg-slate-800 px-2.5 py-1 rounded border border-slate-700 text-emerald-400">00:00:00</div>
+                    <div id="liveDate" class="text-[10px] text-slate-400 mt-1"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Input -->
+        <form id="fuelForm" class="p-6 space-y-4">
+
+            <!-- Site / Lokasi & Shift (Disandingkan 2 Kolom) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Site / Lokasi *</label>
+                    <select id="site_name" onchange="onSiteChange()" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                        <option value="">-- Pilih Site --</option>
+                        <option value="SSB">SSB</option>
+                        <option value="KBB">KBB</option>
+                        <option value="KDC">KDC</option>
+                        <option value="IWACO">IWACO</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Shift *</label>
+                    <select id="shift" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                        <option value="Day">Day</option>
+                        <option value="Night">Night</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Fuel Storage -->
+            <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Fuel Storage *</label>
+                <select id="fuel_storage" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                    <option value="">-- Pilih Site Terlebih Dahulu --</option>
+                </select>
+            </div>
+
+            <!-- Pelaksana (PIC) -->
+            <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pelaksana (PIC) *</label>
+                <select id="pic_name" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                    <option value="">-- Pilih Site Terlebih Dahulu --</option>
+                </select>
+            </div>
+
+            <!-- Transaksi & No Voucher -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Transaksi *</label>
+                    <select id="receipt_issued" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                        <option value="RECEIPT">RECEIPT</option>
+                        <option value="ISSUED">ISSUED</option>
+                        <option value="TRANSFER INTERN">TRANSFER INTERN</option>
+                        <option value="TRANSFER SITE">TRANSFER SITE</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">No Voucher</label>
+                    <input type="text" id="no_voucher" placeholder="Contoh: 12345" class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                </div>
+            </div>
+
+            <!-- No Unit & Keterangan Unit (Opsional) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">No Unit *</label>
+                    <input type="text" id="no_unit" list="unitOptions" placeholder="Ketik No Unit..." required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition" autocomplete="off">
+                    <datalist id="unitOptions"></datalist>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Keterangan Unit <span class="text-slate-400 font-normal">(Opsional)</span></label>
+                    <input type="text" id="unit_remark" placeholder="Contoh: Unit Kendala / Standby" class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                </div>
+            </div>
+
+            <!-- Jenis Material -->
+            <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jenis Material *</label>
+                <select id="material_type" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                    <option value="OB">OB</option>
+                    <option value="COAL">COAL</option>
+                    <option value="TOP SOIL">TOP SOIL</option>
+                    <option value="MUD">MUD</option>
+                    <option value="GENERAL">GENERAL</option>
+                </select>
+            </div>
+
+            <!-- HM & Jumlah Liter -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">HM Unit *</label>
+                    <input type="text" id="hm_fuel_unit" placeholder="Contoh: 20000" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jumlah Liter *</label>
+                    <input type="number" step="any" id="fuel_amount" placeholder="Contoh: 123.5" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                </div>
+            </div>
+
+            <!-- Evidence Foto 1 + Interactive Preview -->
+            <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Evidence HM Unit (Foto) *</label>
+                <input type="file" id="evidence_hm" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
+                <img id="preview_hm" class="mt-2 h-28 w-auto rounded border border-slate-200 hidden object-cover shadow-sm" alt="Preview HM">
+            </div>
+
+            <!-- Evidence Foto 2 + Interactive Preview -->
+            <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Evidence Jumlah Liter (Foto) *</label>
+                <input type="file" id="evidence_liter" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
+                <img id="preview_liter" class="mt-2 h-28 w-auto rounded border border-slate-200 hidden object-cover shadow-sm" alt="Preview Liter">
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded transition duration-200 text-sm tracking-wider uppercase mt-4 shadow-lg flex items-center justify-center space-x-2">
+                <span>KIRIM DATA FUEL</span>
+            </button>
+
+        </form>
+    </div>
+
+    <!-- Menghubungkan File Master Data External -->
+    <script src="./masterData.js"></script>
