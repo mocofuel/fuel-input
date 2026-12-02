@@ -5,7 +5,7 @@ const SUPABASE_KEY = "sb_publishable_wvWDN6r6liOQnX5OGaOiPw_hdPx6dxU";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // URL WEB APP GOOGLE APPS SCRIPT (FOLDER: 02_EVIDENCE FUEL ALL SITE)
-const GOOGLE_DRIVE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyPJVQj2FlxcS2WbCAsPSuA2H86-Y3qjored_K3WdVwz3btsqb7TbajXcpenyhGwOyr/exec";
+const GOOGLE_DRIVE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxTXnMFMnzZMnHV7CHBFfuI6aeFgc9NytX_ZdZirAg7Kn1VfSx6NgjCMe6AS_o05FzB/exec";
 
 // Helper Penanganan Error agar tidak muncul [object ProgressEvent]
 function formatUploadError(err, stepContext = "") {
