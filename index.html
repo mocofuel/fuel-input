@@ -10,50 +10,227 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Browser Image Compression -->
     <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.min.js"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { background-color: #F1F5F9; font-family: sans-serif; }
+        :root {
+            --teal-deep: #0c3b3e;
+            --teal-mid: #114d50;
+            --teal-wire: rgba(167, 214, 212, 0.24);
+            --canvas-bg: #dce7e6;
+            --card-light: #f5f9f9;
+            --card-white: #ffffff;
+            --ink-dark: #0b2d30;
+            --ink-muted: #557072;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(12, 59, 62, 0.08), transparent 42%),
+                radial-gradient(circle at 90% 18%, rgba(15, 118, 110, 0.09), transparent 45%),
+                var(--canvas-bg);
+            color: var(--ink-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Modular Susun Shape Blocks */
+        .shape-teal-panel {
+            background: linear-gradient(145deg, #0d4144 0%, #092e31 100%);
+            color: #f3f9f9;
+            border-radius: 28px;
+            position: relative;
+            box-shadow: 0 16px 32px -14px rgba(9, 46, 49, 0.35);
+        }
+
+        .shape-teal-wire {
+            border: 1px solid var(--teal-wire);
+            border-radius: 22px;
+        }
+
+        .shape-light-block {
+            background-color: var(--card-light);
+            border-radius: 26px;
+            border: 1px solid rgba(12, 59, 62, 0.1);
+            box-shadow: 0 12px 26px -14px rgba(11, 45, 48, 0.18);
+        }
+
+        .shape-field-box {
+            background-color: var(--card-white);
+            border-radius: 20px;
+            border: 1px solid rgba(12, 59, 62, 0.12);
+            box-shadow: 0 6px 16px -12px rgba(11, 45, 48, 0.16);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.2s ease,
+                        box-shadow 0.22s ease;
+        }
+
+        .shape-field-box:focus-within {
+            transform: translateY(-2px);
+            border-color: var(--teal-deep);
+            box-shadow: 0 10px 20px -12px rgba(12, 59, 62, 0.26);
+        }
+
+        .shape-input {
+            width: 100%;
+            background-color: var(--card-light);
+            border: 1px solid rgba(12, 59, 62, 0.16);
+            border-radius: 14px;
+            padding: 0.625rem 0.85rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--ink-dark);
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .shape-input:focus {
+            background-color: #ffffff;
+            border-color: var(--teal-deep);
+            box-shadow: 0 0 0 3px rgba(12, 59, 62, 0.12);
+        }
+
+        /* File input pill styling */
+        .shape-file-input {
+            width: 100%;
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+            cursor: pointer;
+        }
+
+        .shape-file-input::file-selector-button {
+            margin-right: 0.75rem;
+            padding: 0.45rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(12, 59, 62, 0.2);
+            background-color: var(--teal-deep);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .shape-file-input::file-selector-button:hover {
+            background-color: var(--teal-mid);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px -6px rgba(12, 59, 62, 0.4);
+        }
+
+        .shape-file-input::file-selector-button:active {
+            transform: scale(0.95);
+        }
+
+        /* Button Animation: Pill Sheen + Tactile Press + Arrow Slide */
+        .btn-pill-anim {
+            position: relative;
+            overflow: hidden;
+            border-radius: 9999px;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        box-shadow 0.25s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease;
+        }
+
+        .btn-pill-anim::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                115deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.28) 50%,
+                transparent 100%
+            );
+            transform: skewX(-20deg);
+            transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .btn-pill-anim:hover::before {
+            left: 135%;
+        }
+
+        .btn-pill-anim:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -8px rgba(12, 59, 62, 0.42);
+        }
+
+        .btn-pill-anim:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .btn-arrow-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .group:hover .btn-arrow-icon,
+        .btn-pill-anim:hover .btn-arrow-icon {
+            transform: translateX(4px) rotate(-12deg);
+        }
+
         .toast-show { transform: translateY(0); opacity: 1; }
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="antialiased min-h-screen p-4 sm:p-6 md:p-8">
 
     <!-- Toast Notification (Popup Interaktif Modern) -->
-    <div id="toast" class="fixed top-5 right-5 transform -translate-y-10 opacity-0 transition-all duration-300 z-50 max-w-sm w-full bg-slate-900 text-white p-4 rounded-lg shadow-xl border-l-4 border-emerald-500 hidden">
+    <div id="toast" class="fixed top-5 right-5 transform -translate-y-10 opacity-0 transition-all duration-300 z-50 max-w-sm w-full shape-teal-panel text-white p-4 border-l-4 border-l-emerald-400 hidden">
         <div class="flex items-center justify-between">
             <span id="toastMsg" class="text-xs font-semibold"></span>
-            <button onclick="hideToast()" class="text-slate-400 hover:text-white font-bold ml-2">×</button>
+            <button onclick="hideToast()" class="btn-pill-anim w-6 h-6 flex items-center justify-center text-teal-200 hover:text-white font-bold ml-2">×</button>
         </div>
     </div>
 
-    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md overflow-hidden border border-slate-200">
+    <div class="max-w-2xl mx-auto space-y-5">
 
-        <!-- Header Interaktif dengan Logo & Jam Real-time -->
-        <div class="bg-slate-900 text-white p-6 border-b-4 border-red-600">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <!-- Logo Perusahaan -->
-                    <img src="logo.png" alt="Logo BNI" class="h-10 w-auto object-contain bg-white/10 p-1 rounded" onerror="this.style.display='none'">
-                    <div>
-                        <h1 class="text-xl font-bold tracking-wide">ENTERPRISE FUEL TRACKER</h1>
-                        <p class="text-xs text-slate-400">PT. Bima Nusa Internasional</p>
+        <!-- Header Susun Shape (Blok Teal dengan Badge Jam & Tanggal Pill) -->
+        <header class="shape-teal-panel p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="flex items-center space-x-3.5 min-w-0">
+                    <div class="h-11 w-11 rounded-full bg-white p-1.5 flex items-center justify-center shadow-sm flex-shrink-0">
+                        <img src="logo.png" alt="Logo BNI" class="h-full w-full object-contain" onerror="this.style.display='none'">
+                    </div>
+                    <div class="min-w-0">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-teal-200/85 mb-0.5">Field Entry</span>
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white truncate">ENTERPRISE FUEL TRACKER</h1>
+                        <p class="text-xs text-teal-100/75 truncate">PT. Bima Nusa Internasional</p>
                     </div>
                 </div>
+
                 <!-- Live Clock Interaktif -->
-                <div class="text-right">
-                    <div id="liveClock" class="text-xs font-mono bg-slate-800 px-2.5 py-1 rounded border border-slate-700 text-emerald-400">00:00:00</div>
-                    <div id="liveDate" class="text-[10px] text-slate-400 mt-1"></div>
+                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shape-teal-wire px-3.5 py-2 bg-white/5 flex-shrink-0">
+                    <div id="liveClock" class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#072325] border border-teal-300/20 text-emerald-300 tabular-nums">00:00:00</div>
+                    <div id="liveDate" class="text-[11px] font-medium text-teal-100/80 tabular-nums"></div>
                 </div>
             </div>
-        </div>
+        </header>
 
-        <!-- Form Input -->
-        <form id="fuelForm" class="p-6 space-y-4">
+        <!-- Form Input Susun Shape -->
+        <form id="fuelForm" class="shape-light-block p-5 sm:p-6 space-y-4">
 
-            <!-- Site / Lokasi & Shift (Disandingkan 2 Kolom) -->
+            <!-- Site / Lokasi & Shift -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Site / Lokasi *</label>
-                    <select id="site_name" onchange="onSiteChange()" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                <div class="shape-field-box p-3.5">
+                    <label for="site_name" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">Site / Lokasi *</label>
+                    <select id="site_name" onchange="onSiteChange()" required class="shape-input cursor-pointer">
                         <option value="">-- Pilih Site --</option>
                         <option value="SSB">SSB</option>
                         <option value="KBB">KBB</option>
@@ -61,65 +238,65 @@
                         <option value="IWACO">IWACO</option>
                     </select>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Shift *</label>
-                    <select id="shift" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                <div class="shape-field-box p-3.5">
+                    <label for="shift" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">Shift *</label>
+                    <select id="shift" required class="shape-input cursor-pointer">
                         <option value="Day">Day</option>
                         <option value="Night">Night</option>
                     </select>
                 </div>
             </div>
 
-            <!-- Fuel Storage -->
-            <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Fuel Storage *</label>
-                <select id="fuel_storage" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
-                    <option value="">-- Pilih Site Terlebih Dahulu --</option>
-                </select>
-            </div>
-
-            <!-- Pelaksana (PIC) -->
-            <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pelaksana (PIC) *</label>
-                <select id="pic_name" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
-                    <option value="">-- Pilih Site Terlebih Dahulu --</option>
-                </select>
+            <!-- Fuel Storage & Pelaksana (PIC) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="shape-field-box p-3.5">
+                    <label for="fuel_storage" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">Fuel Storage *</label>
+                    <select id="fuel_storage" required class="shape-input cursor-pointer">
+                        <option value="">-- Pilih Site Terlebih Dahulu --</option>
+                    </select>
+                </div>
+                <div class="shape-field-box p-3.5">
+                    <label for="pic_name" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">Pelaksana (PIC) *</label>
+                    <select id="pic_name" required class="shape-input cursor-pointer">
+                        <option value="">-- Pilih Site Terlebih Dahulu --</option>
+                    </select>
+                </div>
             </div>
 
             <!-- Transaksi & No Voucher -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Transaksi *</label>
-                    <select id="receipt_issued" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                <div class="shape-field-box p-3.5">
+                    <label for="receipt_issued" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">Transaksi *</label>
+                    <select id="receipt_issued" required class="shape-input cursor-pointer">
                         <option value="RECEIPT">RECEIPT</option>
                         <option value="ISSUED">ISSUED</option>
                         <option value="TRANSFER INTERN">TRANSFER INTERN</option>
                         <option value="TRANSFER SITE">TRANSFER SITE</option>
                     </select>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">No Voucher</label>
-                    <input type="text" id="no_voucher" placeholder="Contoh: 12345" class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                <div class="shape-field-box p-3.5">
+                    <label for="no_voucher" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">No Voucher</label>
+                    <input type="text" id="no_voucher" placeholder="Contoh: 12345" class="shape-input tabular-nums">
                 </div>
             </div>
 
             <!-- No Unit & Keterangan Unit (Opsional) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">No Unit *</label>
-                    <input type="text" id="no_unit" list="unitOptions" placeholder="Ketik No Unit..." required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition" autocomplete="off">
+                <div class="shape-field-box p-3.5">
+                    <label for="no_unit" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">No Unit *</label>
+                    <input type="text" id="no_unit" list="unitOptions" placeholder="Ketik No Unit..." required class="shape-input" autocomplete="off">
                     <datalist id="unitOptions"></datalist>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Keterangan Unit <span class="text-slate-400 font-normal">(Opsional)</span></label>
-                    <input type="text" id="unit_remark" placeholder="Contoh: Unit Kendala / Standby" class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                <div class="shape-field-box p-3.5">
+                    <label for="unit_remark" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">Keterangan Unit <span class="text-[#557072] font-medium normal-case">(Opsional)</span></label>
+                    <input type="text" id="unit_remark" placeholder="Contoh: Unit Kendala / Standby" class="shape-input">
                 </div>
             </div>
 
             <!-- Jenis Material -->
-            <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jenis Material *</label>
-                <select id="material_type" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+            <div class="shape-field-box p-3.5">
+                <label for="material_type" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">Jenis Material *</label>
+                <select id="material_type" required class="shape-input cursor-pointer">
                     <option value="OB">OB</option>
                     <option value="COAL">COAL</option>
                     <option value="TOP SOIL">TOP SOIL</option>
@@ -130,34 +307,48 @@
 
             <!-- HM & Jumlah Liter -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">HM Unit *</label>
-                    <input type="text" id="hm_fuel_unit" placeholder="Contoh: 20000" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                <div class="shape-field-box p-3.5">
+                    <label for="hm_fuel_unit" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">HM Unit *</label>
+                    <input type="text" id="hm_fuel_unit" placeholder="Contoh: 20000" required class="shape-input tabular-nums">
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jumlah Liter *</label>
-                    <input type="number" step="any" id="fuel_amount" placeholder="Contoh: 123.5" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none transition">
+                <div class="shape-field-box p-3.5">
+                    <label for="fuel_amount" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider mb-1.5">Jumlah Liter *</label>
+                    <input type="number" step="any" id="fuel_amount" placeholder="Contoh: 123.5" required class="shape-input tabular-nums">
                 </div>
             </div>
 
-            <!-- Evidence Foto 1 + Interactive Preview -->
-            <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Evidence HM Unit (Foto) *</label>
-                <input type="file" id="evidence_hm" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
-                <img id="preview_hm" class="mt-2 h-28 w-auto rounded border border-slate-200 hidden object-cover shadow-sm" alt="Preview HM">
+            <!-- Evidence Foto 1 & 2 (2 Shape Sejajar + Interactive Preview) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="shape-field-box p-3.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="evidence_hm" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider">Evidence HM Unit *</label>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0c3b3e]/10 text-[#0c3b3e]">FOTO 1</span>
+                        </div>
+                        <input type="file" id="evidence_hm" accept="image/*" required class="shape-file-input">
+                    </div>
+                    <img id="preview_hm" class="mt-3 h-28 w-full rounded-2xl border border-[#0c3b3e]/15 hidden object-cover shadow-xs" alt="Preview HM">
+                </div>
+
+                <div class="shape-field-box p-3.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="evidence_liter" class="block text-[11px] font-extrabold text-[#0c3b3e] uppercase tracking-wider">Evidence Jumlah Liter *</label>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0c3b3e]/10 text-[#0c3b3e]">FOTO 2</span>
+                        </div>
+                        <input type="file" id="evidence_liter" accept="image/*" required class="shape-file-input">
+                    </div>
+                    <img id="preview_liter" class="mt-3 h-28 w-full rounded-2xl border border-[#0c3b3e]/15 hidden object-cover shadow-xs" alt="Preview Liter">
+                </div>
             </div>
 
-            <!-- Evidence Foto 2 + Interactive Preview -->
-            <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Evidence Jumlah Liter (Foto) *</label>
-                <input type="file" id="evidence_liter" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
-                <img id="preview_liter" class="mt-2 h-28 w-auto rounded border border-slate-200 hidden object-cover shadow-sm" alt="Preview Liter">
+            <!-- Submit Button dengan Button Animation -->
+            <div class="pt-2">
+                <button type="submit" id="submitBtn" class="group btn-pill-anim w-full bg-[#0c3b3e] hover:bg-[#114d50] text-white font-extrabold py-3.5 px-6 text-xs sm:text-sm tracking-wider uppercase shadow-lg flex items-center justify-center space-x-2.5 cursor-pointer">
+                    <span>KIRIM DATA FUEL</span>
+                    <span class="btn-arrow-icon text-emerald-300 text-base">&rarr;</span>
+                </button>
             </div>
-
-            <!-- Submit Button -->
-            <button type="submit" id="submitBtn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded transition duration-200 text-sm tracking-wider uppercase mt-4 shadow-lg flex items-center justify-center space-x-2">
-                <span>KIRIM DATA FUEL</span>
-            </button>
 
         </form>
     </div>
